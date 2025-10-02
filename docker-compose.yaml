@@ -1,0 +1,42 @@
+services:
+  mongo:
+    image: mongo:6.0
+    container_name: mongo
+    environment:
+      MONGO_INITDB_DATABASE: shop
+    volumes:
+      - ./db-service/init.js:/docker-entrypoint-initdb.d/init.js:ro
+    ports:
+      - "27017:27017"
+
+  product-service:
+    build: ./product-service
+    container_name: product-service
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/shop
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mongo
+
+  offer-service:
+    build: ./offer-service
+    container_name: offer-service
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/shop
+    ports:
+      - "8082:8082"
+    depends_on:
+      - mongo
+
+  frontend-service:
+    build: ./frontend-service
+    container_name: frontend-service
+    environment:
+      - PRODUCT_API=http://product-service:8081/products
+      - OFFER_API=http://offer-service:8082/offers
+    ports:
+      - "3000:3000"
+    depends_on:
+      - product-service
+      - offer-service
