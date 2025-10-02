@@ -34,35 +34,52 @@ This project demonstrates containerized microservices, orchestration, CI/CD auto
 
 microservice-shop/
 │── frontend-service/ # UI for the shop
-│ ├── app.js # Frontend code
+│ ├── app.js # Frontend logic
 │ ├── index.html # UI template
 │ └── Dockerfile
 │
 │── product-service/ # Provides product data
-│ ├── index.js
+│ ├── app.js
 │ └── Dockerfile
 │
 │── offer-service/ # Provides discount offers
-│ ├── index.js
+│ ├── app.js
 │ └── Dockerfile
 │
 │── docker-compose.yaml # Local multi-service setup
 
----
-
 ## ⚡ Getting Started
 
-### 1️⃣ Clone the repo
+### Clone the repo
 
-```bash
 git clone git@github.com:iwaseemdevops/microservice-shop.git
 cd microservice-shop
 
+### ⚡ Build and push Docker images
 
-docker-compose up -d --build
+# Build images
 
+docker build -t iwaseemdevops/product-service:latest ./product-service
+docker build -t iwaseemdevops/offer-service:latest ./offer-service
+docker build -t iwaseemdevops/frontend-service:latest ./frontend-service
 
-Access the app
+# Push images to Docker Hub
+
+docker push iwaseemdevops/product-service:latest
+docker push iwaseemdevops/offer-service:latest
+docker push iwaseemdevops/frontend-service:latest
+
+### Run with Docker Compose
+
+# Pull images from Docker Hub
+
+docker-compose pull
+
+# Start all services
+
+docker-compose up -d
+
+# Access the app
 
 Frontend: http://localhost:3000
 
@@ -70,9 +87,7 @@ Product Service: http://localhost:8081/products
 
 Offer Service: http://localhost:8082/offers
 
-
-
-👨‍💻 Author
+### 👨‍💻 Author
 
 Waseem Aqib
 📧 Email: iwaseemdevops@gmail.com
@@ -80,4 +95,3 @@ Waseem Aqib
 🔗 LinkedIn: linkedin.com/in/waseemaqib
 
 🐙 GitHub: github.com/iwaseemdevops
-```

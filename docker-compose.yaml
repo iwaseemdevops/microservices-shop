@@ -2,14 +2,14 @@ version: "3.9"
 
 services:
   mongo:
-    image: mongo:6.0
+    image: iwaseemdevops/db-service:latest
     container_name: mongo
     ports:
       - "27017:27017"
     volumes:
       - mongo-data:/data/db
     healthcheck:
-      test: ["CMD", "mongo", "--eval", "db.adminCommand('ping')"]
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -37,6 +37,9 @@ services:
     container_name: frontend-service
     ports:
       - "3000:3000"
+    environment:
+      PRODUCT_API: "http://product-service:8081/products"
+      OFFER_API: "http://offer-service:8082/offers"
     depends_on:
       - product-service
       - offer-service
